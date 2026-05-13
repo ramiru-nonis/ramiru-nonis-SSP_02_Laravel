@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
 
 Route::get('/', function () {
     return redirect()->route('products.index');
@@ -73,9 +75,10 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        if (auth()->user()->role === 'admin') {
+        if (Auth::user()?->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
+
         return redirect()->route('products.index');
     })->name('dashboard');
 });
